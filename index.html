@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Общее описание букмекерской платформы</title>
+    <meta name="description" content="1xbet — международная букмекерская платформа с широким выбором спортивных событий и удобным интерфейсом для ставок в режиме реального времени.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #DC143C;
+            --secondary-color: #8B0000;
+            --accent-color: #FF6B6B;
+            --text-color: #2C2C2C;
+            --text-light: #666;
+            --bg-color: #FFFFFF;
+            --bg-secondary: #F8F9FA;
+            --border-color: #E5E5E5;
+            --shadow: 0 4px 20px rgba(220, 20, 60, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-header {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .cta-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.9), rgba(255, 107, 107, 0.9)),
+                        url('img/hero-bg.jpg') center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(220, 20, 60, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-hero {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-hero:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-image {
+            width: 100%;
+            max-width: 1440px;
+            height: 449px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .content-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .content-block h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .content-block ol, .content-block ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .content-block li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--bg-secondary);
+            padding: 5rem 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-secondary);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            text-align: center;
+            color: #999;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+
+        .modal h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(-20px) rotate(240deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .section-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        [data-ref] {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">1x-bet.group</a>
+                <nav>
+                    <ul class="nav">
+                        <li><a href="#registration">Регистрация</a></li>
+                        <li><a href="#features">Функционал</a></li>
+                        <li><a href="#mobile">Мобильное приложение</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+                <button class="cta-header" data-ref="aHR0cHM6Ly9vbmV4YmV0c2xvdG8ueHl6L3FGbTNncT9zb3VyY2U9MXgtYmV0Lmdyb3Vw">Играть сейчас</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>1xbet Общее описание букмекерской платформы</h1>
+                <p>1xbet — это международная букмекерская платформа, которая давно и прочно заняла своё место в мире азартных развлечений. Площадка предлагает широкий выбор спортивных событий и других вариантов ставок, охватывая как популярные виды спорта, так и менее известные дисциплины.</p>
+                <button class="cta-hero" data-ref="aHR0cHM6Ly9vbmV4YmV0c2xvdG8ueHl6L3FGbTNncT9zb3VyY2U9MXgtYmV0Lmdyb3Vw">Играть сейчас</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Одной из ключевых особенностей 1xbet является разнообразие доступных опций для ставок: от классических линий до экспрессов и систем. Такая гибкость привлекает как новичков, так и опытных игроков. Для дополнительного удобства существует возможность 1xbet скачать на устройство, особенно востребована версия 1xbet kz скачать на андроид. Мобильное приложение обеспечивает быстрый и комфортный доступ к платформе в любое время, позволяя ставить и отслеживать результаты прямо со смартфона.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Если говорить о безопасности, 1хбет уделяет особое внимание защите данных своих клиентов. Платформа использует современные методы шифрования и защищённые каналы связи, что минимизирует риски при вводе личной и финансовой информации. При этом процесс регистрации и верификации достаточно прост, что облегчает начало работы с сервисом.</p>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Для тех, кто хочет получить программу прямо на телефон, доступна опция скачать 1хбет скачать бесплатно. Версия для андроид работает стабильно даже на устройствах со средней производительностью, что важно для пользователей из разных регионов. Благодаря этому 1xbet скачивание становится не только удобным, но и надёжным способом всегда оставаться в курсе последних событий и возможностей ставок.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>В целом, 1xbet сочетает в себе мощный функционал, разнообразие ставок и надежные технологии безопасности. Такая платформа подходит для широкого круга игроков, предлагая им комфортный и продуманный сервис для азартных развлечений и спортивных прогнозов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="registration" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Регистрация на платформе</h2>
+                </div>
+                <img src="img/1x-bet-group-h2-3-registratsiya-na-platforme-1xbet.jpg" alt="Регистрация на платформе" loading="lazy" class="section-image" width="1440" height="449">
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Чтобы начать пользоваться сервисом, необходимо пройти регистрацию на сайте 1xbet. Процесс простой и состоит из нескольких шагов. Сначала нужно открыть официальный ресурс или скачать 1хбет на андроид, если предпочитаете мобильное использование. Для этого можно найти опцию <em>1xbet скачать</em> или <em>скачать 1хбет</em> прямо на главной странице.</p>
+                        <ol>
+                            <li>Введите актуальный адрес электронной почты и придумайте надежный пароль.</li>
+                            <li>Заполните личные данные: имя, фамилия, дата рождения и контактный телефон. Эти данные позволяют идентифицировать пользователя.</li>
+                            <li>Выберите валюту счета и страну проживания. Важно указать корректную информацию для удобства операций.</li>
+                            <li>Подтвердите согласие с правилами платформы и нажмите кнопку регистрации.</li>
+                        </ol>
+                    </div>
+                    <div class="content-block">
+                        <p>После регистрации система предложит пройти верификацию, которая повышает уровень безопасности аккаунта. Для этого потребуется загрузить сканы документов и подтвердить личность. Без верификации доступ к некоторым функциям, например выводу средств, будет ограничен.</p>
+                        <p>Многие предпочитают <em>1xbet kz скачать на андроид</em> для удобства ставок с мобильного устройства. Этот вариант позволяет оставаться на связи и быстро управлять своим аккаунтом. В том числе, пользователь может скачать 1xbet бесплатно и использовать все возможности платформы без ограничений.</p>
+                        <p>Регистрация открывает доступ к личному кабинету с историей ставок, бонусами и поддержкой. Кроме того, аккаунт упрощает процесс игр и операций, снижая риски мошенничества. Поэтому оформить профиль на 1хбет стоит сразу, чтобы знать, что все данные защищены, а интерфейс максимально удобен.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Функционал официального сайта</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Официальный сайт 1x-bet.group предлагает удобную навигацию, которая позволяет быстро находить нужные разделы. Основные категории расположены в верхнем меню, а также имеются фильтры и быстрые ссылки для ставок, что упрощает работу пользователей. Здесь можно легко перейти к спортивным ставкам, казино, виртуальным играм и акциям.</p>
+                        <p>Разделы сайта структурированы логично — от линии ставок до истории операций. Это позволяет игрокам контролировать процесс: делать ставки, отслеживать результаты и управлять своими финансами без лишних трудностей. Важно, что 1xbet обеспечивает стабильную работу даже на слабом интернете.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Для тех, кто предпочитает мобильные устройства, доступна мобильная версия сайта. Она адаптирована под разные экраны и сохраняет весь функционал, что позволяет ставить на спорт и совершать финансовые операции в любое время и в любом месте.</p>
+                        <p>Помимо веб-версии, предлагается <strong>1xbet скачать</strong> на андроид — приложение, которое можно <strong>скачать 1хбет на андроид</strong> бесплатно с официального сайта. Благодаря этому можно оперативно делать ставки, не заходя в браузер. Варианты <em>1xbet kz скачать на андроид</em> и <em>1хбет скачать на андроид</em> предоставляют быстрый доступ к основным возможностям платформы.</p>
+                        <p>Опция <strong>скачать 1xbet бесплатно</strong> также позволяет устанавливать приложение без лишних условий. Скачав клиент, пользователь получает максимум удобств: упрощённый вход, уведомления и оптимизированный интерфейс.</p>
+                        <p>В целом, официальный ресурс 1xbet отличается высоким уровнем доступности и простотой использования. Здесь можно оперативно выполнить финансовые операции, видеть актуальные коэффициенты, а благодаря возможностям мобильной версии и приложения — оставаться в игре всегда под рукой. Такой подход делает платформу удобной для широкой аудитории.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Использование зеркал сайта</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Зеркало сайта — это точная копия основного ресурса, расположенная на другом домене, например, 1x-bet.group. Оно нужно для сохранения доступа к платформе, если основной сайт 1xbet заблокирован. Особенно актуально для пользователей, которые хотят беспрепятственно работать с приложением или скачивать 1хбет.</p>
+                        <p>Часто возникают моменты, когда доступ к 1xbet ограничен интернет-провайдерами или государственными службами. В таких случаях зеркало становится спасением. Благодаря зеркалу можно <strong>скачать 1хбет на андроид</strong> или получить доступ к личному кабинету без проблем. При этом алгоритмы и интерфейс сайта полностью идентичны оригиналу.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Чтобы использовать зеркало, достаточно перейти по альтернативному адресу сайта, например, 1x-bet.group, и продолжить работу: войти в аккаунт, проверить ставку или <strong>скачать 1xbet бесплатно</strong>. Особенно полезно зеркало для тех, кто ищет, где можно <strong>1xbet скачать на андроид</strong> — на зеркале доступна официальная версия приложения для устройств на базе Android, включая инструкции по установке.</p>
+                        <p>Важно понимать, что зеркало не требует отдельной регистрации — данные аккаунта из 1xbet или 1хбет подходят без изменений. А если вы ищете надежный способ <strong>1xbet kz скачать на андроид</strong>, зеркало поможет обойти региональные блокировки и обеспечить стабильную работу приложения.</p>
+                        <p>Подытоживая, зеркала упрощают доступ к платформе в условиях ограничений. Для тех, кто хочет <strong>1хбет скачать на андроид</strong> или просто продолжить работу с сайтом, зеркало — удобный и проверенный инструмент.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mobile" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Преимущества мобильного приложения</h2>
+                </div>
+                <img src="img/1x-bet-group-h2-6-preimushchestva-mobil-nogo-prilozheniya-1xbet.jpg" alt="Преимущества мобильного приложения" loading="lazy" class="section-image" width="1440" height="449">
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Мобильное приложение 1xbet предоставляет удобный и функциональный способ делать ставки в любом месте и в любое время. Основная задача — обеспечить быстрый доступ к ставкам и ставочной платформе без необходимости искать сайт через браузер. 1хбет скачать можно как на Android, так и на другие популярные операционные системы, что делает приложение доступным для широкого круга пользователей.</p>
+                        <p>Для тех, кто хочет 1xbet kz скачать на андроид, процесс займет всего несколько минут благодаря простой инструкции установки. Приложение отличается интуитивным интерфейсом и быстротой работы, что важно при размещении ставок в реальном времени. 1хбет скачать на андроид позволяет получать обновления и уведомления о новых событиях, что снижает риск пропуска выгодных предложений.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Если сравнивать мобильное приложение с мобильной версией сайта, то плюсов у него гораздо больше: стабильность работы, отсутствие лишних нагрузок на браузер и возможность быстро скачать 1xbet бесплатно без регистрации. При этом скачивать 1xbet на андроид можно непосредственно с официального ресурса 1x-bet.group, что гарантирует безопасность и оригинальность продукта.</p>
+                        <p>Специфика гемблинга требует высокой скорости реакции и понимания текущих событий – мобильное приложение на практике отвечает этим требованиям, делая ставки максимально удобными и доступными. В итоге 1xbet скачать на андроид — это не просто способ войти в личный кабинет, а полноценный инструмент для управления игровым процессом на ходу.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Виды ставок и событий</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Платформа 1xbet предлагает широкий выбор ставок на разные категории событий. Основные из них — это спортивные ставки, которые охватывают футбол, баскетбол, теннис и множество других видов спорта. Здесь можно найти как классические ставки на исходы матчей, так и более сложные варианты вроде форы, тоталов и комбинированных пари.</p>
+                        <p>Киберспорт выделяется особым вниманием. Ставки на дисциплины вроде Dota 2, CS:GO, League of Legends позволяют погрузиться в динамичные виртуальные турниры. В 1xbet kz скачать на андроид — отличный способ оставаться на связи с любимыми состязаниями в любое время.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Лайв-ставки — отдельный формат, который делает процесс более интерактивным. Благодаря режиму реального времени можно ставить прямо во время матча или игры, быстро реагируя на изменения ситуации. Для удобства многие выбирают скачать 1хбет на андроид или 1xbet скачать на андроид, чтобы всегда иметь под рукой актуальную информацию и новые возможности.</p>
+                        <p>Кроме традиционных ставок, на платформе доступно несколько нестандартных форматов: ставки на политические события, телешоу и даже прогнозы на погоду. Это расширяет спектр вариантов и делает игру разнообразнее. При этом скачать 1xbet бесплатно легко — установка приложения занимает минимум времени и не требует сложных настроек.</p>
+                        <p>Разнообразие событий и форматов ставок на 1хбет позволяет каждому выбрать подходящий вариант. Будь то классический спорт, киберспорт или лайв-режим — всё доступно в удобном приложении. Чтобы не пропускать ни одного момента, рекомендовано 1xbet скачать бесплатно и использовать все доступные функции.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Служба поддержки пользователей</h2>
+                </div>
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Связаться со службой поддержки 1xbet можно несколькими способами. Обычно пользователи обращаются через онлайн-чат на сайте или в приложении, где ответ можно получить в течение нескольких минут. Помимо этого, доступны электронная почта и горячая линия. Такой набор каналов связи обеспечивает быстрый и удобный контакт с поддержкой при любых вопросах.</p>
+                        <p>Служба поддержки помогает решать вопросы, связанные с регистрацией, пополнением счета, выводом средств, а также технические проблемы, включая трудности при&nbsp;1xbet скачать или при использовании версии 1хбет скачать на андроид. Пользователи, которые хотят скачать 1хбет бесплатно или скачать 1xbet на андроид, тоже могут получить консультацию по установке и настройке приложения.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Качество помощи в 1xbet kz скачать на андроид подтверждают отзывы пользователей — специалисты отвечают четко и с пониманием. Чтобы ускорить обработку запроса, рекомендуют заранее иметь под рукой данные аккаунта и подробное описание проблемы.</p>
+                        <p>При обращении в поддержку важно четко формулировать вопрос, указывать, какую версию приложения вы используете: 1xbet скачать на андроид, 1хбет скачать на андроид или другую. Это помогает специалисту быстро сориентироваться и дать точный ответ.</p>
+                        <p>Поддержка 1xbet качественно сопровождает пользователей на всех этапах — от скачивания 1xbet на андроид до решения сложных вопросов с аккаунтом.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Безопасность и конфиденциальность пользователей</h2>
+                </div>
+                <img src="img/1x-bet-group-h2-9-bezopasnost-i-konfidentsial-nost-pol-zovateley.jpg" alt="Безопасность и конфиденциальность пользователей" loading="lazy" class="section-image" width="1440" height="449">
+                <div class="section-content">
+                    <div class="content-block">
+                        <p>Платформа 1xbet уделяет серьезное внимание безопасности и защите данных своих пользователей. Использование современных технологий шифрования гарантирует, что личная информация и финансовые операции защищены от несанкционированного доступа. При загрузке и установке приложений, например, через <strong>1xbet скачать</strong> или <strong>1хбет скачать</strong> на андроид, данные передаются по защищённым каналам, сводя риски к минимуму.</p>
+                        <p>Для игроков доступна опция <strong>1xbet kz скачать на андроид</strong>, а также возможность <strong>скачать 1xbet на андроид</strong> бесплатно, что позволяет пользоваться сервисом с мобильных устройств без потери безопасности. Все транзакции проходят через проверенные платёжные системы с дополнительной многоуровневой проверкой.</p>
+                    </div>
+                    <div class="content-block">
+                        <p>Конфиденциальность — ещё один важный аспект. Платформа не передаёт персональную информацию третьим лицам, кроме случаев, предусмотренных законом. Чтобы сохранить контроль над процессом, рекомендуется использовать официальный источник для <strong>1xbet скачать на андроид</strong> и избегать сторонних ресурсов.</p>
+                        <p>Отдельно стоит отметить внедрение механизмов ответственной игры. Пользователям предлагают инструменты самоконтроля, чтобы избежать чрезмерного вовлечения. Понимание своих лимитов — ключ к безопасной игре на 1хбет. Соблюдение этих важных правил помогает наслаждаться азартом без риска для финансов и психического здоровья.</p>
+                        <p>Таким образом, <strong>1xbet</strong> поддерживает баланс между удобством и надёжностью, обеспечивая качественный сервис при соблюдении всех стандартов безопасности.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Часто задаваемые вопросы</h2>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Как создать аккаунт на платформе?</button>
+                <div class="faq-answer">
+                    <p>Для регистрации на 1x-bet.group перейдите на сайт, выберите способ регистрации — по телефону, почте или через соцсети. Заполните данные, подтвердите аккаунт через SMS или email. Чтобы упростить доступ, можно скачать 1xbet бесплатно. Есть варианты скачать 1хбет на андроид или 1xbet kz скачать на андроид. После установки приложения войдите в аккаунт и начните пользоваться платформой.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Что делать, если не удаётся войти на сайт?</button>
+                <div class="faq-answer">
+                    <p>Если не получается зайти на сайт 1x-bet.group, возможны разные причины. Сначала проверьте стабильность интернета и попробуйте открыть зеркало сайта, если основной адрес недоступен. Иногда помогает 1xbet скачать официальный клиент или 1xbet kz скачать на андроид, чтобы обойти блокировки. Если проблемы связаны с паролем, попробуйте скачать 1хбет и обновить данные через мобильное приложение.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Как пользоваться зеркалами сайта?</button>
+                <div class="faq-answer">
+                    <p>Зеркала сайта 1x-bet.group помогают обходить блокировки основного ресурса 1xbet. Чтобы скачать 1хбет или 1xbet бесплатно, достаточно перейти по актуальному зеркалу, которое повторяет интерфейс и функционал основного сайта. Надёжные зеркала можно найти на форумах, официальных сообществах и специализированных сайтах.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Какие есть способы пополнения счета?</button>
+                <div class="faq-answer">
+                    <p>Основные способы пополнения включают банковские карты, электронные кошельки, мобильные платежи и криптовалюты. Каждый метод подходит под разные предпочтения: карты и кошельки обеспечивают быстрый доступ, мобильные платежи удобны для пользователей 1xbet скачать на андроид, а криптовалюты обеспечивают анонимность и скорость.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Можно ли использовать мобильное приложение на iOS и Android?</button>
+                <div class="faq-answer">
+                    <p>1xbet предлагает мобильные приложения для обеих популярных платформ — iOS и Android. Для пользователей Android доступно скачать 1xbet kz скачать на андроид или просто 1хбет скачать на андроид с официального сайта. Владельцы iOS могут использовать стабильную версию приложения через App Store.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Как связаться со службой поддержки?</button>
+                <div class="faq-answer">
+                    <p>Связаться с поддержкой 1xbet можно через чат на сайте или по электронной почте. Обычно ответ приходит в течение 10-15 минут, если вопрос несложный. Для быстрой помощи стоит точно описать проблему, указав, какой именно вариант 1хбет скачать вы используете.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Какие меры безопасности применяются на платформе?</button>
+                <div class="faq-answer">
+                    <p>Платформа 1xbet использует шифрование данных и двухфакторную аутентификацию. При скачивании 1xbet на андроид важно выбирать официальные источники. Рекомендуется использовать сложные пароли и регулярно обновлять приложение для защиты аккаунта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О платформе</h3>
+                    <p>1x-bet.group — надежная букмекерская платформа с широким выбором спортивных событий и удобным интерфейсом для комфортных ставок.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <p><a href="#" onclick="openModal('terms')">Условия использования</a></p>
+                    <p><a href="#" onclick="openModal('privacy')">Политика конфиденциальности</a></p>
+                    <p><a href="#" onclick="openModal('responsible')">Ответственная игра</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <p><a href="#" onclick="openModal('cookies')">Политика cookies</a></p>
+                    <p><a href="#" onclick="openModal('access')">Доступность</a></p>
+                    <p><a href="#" onclick="openModal('security')">Безопасность</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <p><a href="#" onclick="openModal('mirrors')">Зеркала сайта</a></p>
+                    <p>Домен: 1x-bet.group</p>
+                    <p>Язык: ru-AZ</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 1x-bet.group. Все права защищены. Играйте ответственно.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="terms" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Условия использования</h2>
+            <p>Настоящие условия использования регулируют доступ к платформе 1x-bet.group и её использование. Пользуясь нашими услугами, вы соглашаетесь соблюдать данные условия.</p>
+            <p>Платформа предназначена для пользователей старше 18 лет. Регистрируясь на сайте, вы подтверждаете свой возраст и право участвовать в азартных играх согласно законодательству вашей юрисдикции.</p>
+            <p>Мы оставляем за собой право изменять условия использования в любое время. Продолжение использования платформы после внесения изменений означает ваше согласие с новыми условиями.</p>
+        </div>
+    </div>
+
+    <div id="privacy" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Политика конфиденциальности</h2>
+            <p>Мы серьезно относимся к защите вашей конфиденциальности и персональных данных. Данная политика описывает, как мы собираем, используем и защищаем вашу информацию.</p>
+            <p>Мы собираем только необходимую информацию для предоставления наших услуг: контактные данные, информацию об аккаунте и данные транзакций. Вся информация защищена современными методами шифрования.</p>
+            <p>Мы не передаем ваши персональные данные третьим лицам без вашего согласия, за исключением случаев, предусмотренных законом.</p>
+        </div>
+    </div>
+
+    <div id="responsible" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ответственная игра</h2>
+            <p>Мы поддерживаем принципы ответственной игры и призываем всех пользователей играть разумно и в рамках своих возможностей.</p>
+            <p>Установите лимиты на депозиты и время игры. Никогда не играйте на деньги, которые вы не можете позволить себе потерять. Азартные игры должны быть развлечением, а не способом решения финансовых проблем.</p>
+            <p>Если вы чувствуете, что теряете контроль над игрой, обратитесь за помощью к специалистам или воспользуйтесь функциями самоограничения на нашей платформе.</p>
+        </div>
+    </div>
+
+    <div id="cookies" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Политика cookies</h2>
+            <p>Наш сайт использует файлы cookie для улучшения пользовательского опыта и обеспечения корректной работы всех функций платформы.</p>
+            <p>Cookie помогают нам запоминать ваши предпочтения, анализировать трафик сайта и персонализировать контент. Мы используем как собственные, так и сторонние cookie.</p>
+            <p>Вы можете управлять настройками cookie в своем браузере, однако отключение некоторых файлов может повлиять на функциональность сайта.</p>
+        </div>
+    </div>
+
+    <div id="access" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Доступность</h2>
+            <p>Мы стремимся сделать нашу платформу доступной для всех пользователей, включая людей с ограниченными возможностями.</p>
+            <p>Наш сайт разработан с учетом стандартов веб-доступности и поддерживает различные вспомогательные технологии. Мы постоянно работаем над улучшением доступности наших услуг.</p>
+            <p>Если у вас возникли трудности с использованием сайта, пожалуйста, свяжитесь с нашей службой поддержки для получения помощи.</p>
+        </div>
+    </div>
+
+    <div id="security" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Безопасность</h2>
+            <p>Безопасность наших пользователей является нашим приоритетом. Мы используем передовые технологии для защиты ваших данных и средств.</p>
+            <p>Все данные передаются по защищенным каналам с использованием SSL-шифрования. Мы регулярно проводим аудит безопасности и обновляем наши системы защиты.</p>
+            <p>Для дополнительной безопасности рекомендуем использовать сложные пароли, включить двухфакторную аутентификацию и не передавать данные доступа третьим лицам.</p>
+        </div>
+    </div>
+
+    <div id="mirrors" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Зеркала сайта</h2>
+            <p>Зеркала сайта — это альтернативные адреса нашей платформы, которые обеспечивают доступ к сервису в случае блокировки основного домена.</p>
+            <p>Все зеркала полностью идентичны основному сайту по функциональности и безопасности. Ваши данные аккаунта действительны на всех зеркалах без необходимости повторной регистрации.</p>
+            <p>Актуальные адреса зеркал можно найти в наших официальных сообществах или получить через службу поддержки. Используйте только проверенные зеркала для обеспечения безопасности.</p>
+        </div>
+    </div>
+
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = question.classList.contains('active');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    question.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking on close button or outside modal
+        document.querySelectorAll('.modal').forEach(modal => {
+            const closeBtn = modal.querySelector('.close');
+            
+            closeBtn.addEventListener('click', () => closeModal(modal));
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal);
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        closeModal(modal);
+                    }
+                });
+            }
+        });
+
+        // CTA button functionality
+        document.querySelectorAll('[data-ref]').forEach(element => {
+            element.addEventListener('click', function() {
+                const encodedUrl = this.getAttribute('data-ref');
+                const decodedUrl = atob(encodedUrl);
+                window.open(decodedUrl, '_blank');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+
+
+
+
+<!-- Consent Popup -->
+<div class="consent-popup" id="consent-popup">
+  <div class="consent-content">
+    <p class="consent-text">🍪 We use cookies to improve your experience. By continuing to use this site, you agree to data processing. <button data-modal="privacy" class="consent-link">Privacy Policy</button></p>
+    <button class="consent-accept" id="consent-accept">Accept</button>
+  </div>
+</div>
+<style>
+.consent-popup{position:fixed;bottom:0;left:0;right:0;background:#1a1525;border-top:1px solid rgba(168,85,247,0.15);padding:16px 20px;z-index:999;transform:translateY(100%);transition:transform 0.3s ease}
+.consent-popup.active{transform:translateY(0)}
+.consent-content{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.consent-text{flex:1;margin:0;font-size:0.9rem;color:#9988aa;min-width:280px}
+.consent-link{background:none;border:none;color:#a855f7;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+.consent-accept{background:#a855f7;color:#0e0a14;border:none;padding:12px 32px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.2s ease}
+.consent-accept:hover{filter:brightness(1.1);transform:scale(1.02)}
+@media(max-width:640px){.consent-content{flex-direction:column;text-align:center}.consent-accept{width:100%}}
+</style>
+
+
+<script>
+(function(){
+  // Consent Popup
+  var popup=document.getElementById('consent-popup');
+  var acceptBtn=document.getElementById('consent-accept');
+  if(popup&&!localStorage.getItem('consent-accepted')){
+    setTimeout(function(){popup.classList.add('active')},1000);
+  }
+  if(acceptBtn){
+    acceptBtn.addEventListener('click',function(){
+      localStorage.setItem('consent-accepted','true');
+      popup.classList.remove('active');
+    });
+  }
+  
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var isOpen=item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('active');
+        i.querySelector('.faq-question').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('active');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+  
+  // Modals
+  document.addEventListener('click',function(e){
+    var openBtn=e.target.closest('[data-modal]');
+    if(openBtn){
+      var modalId='modal-'+openBtn.getAttribute('data-modal');
+      var modal=document.getElementById(modalId);
+      var overlay=document.getElementById('modal-overlay');
+      if(modal&&overlay){
+        modal.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow='hidden';
+      }
+    }
+    if(e.target.closest('[data-close-modal]')||e.target.id==='modal-overlay'){
+      document.querySelectorAll('.modal,.modal-overlay').forEach(function(el){
+        el.classList.remove('active');
+      });
+      document.body.style.overflow='';
+    }
+  });
+  
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal,.modal-overlay').forEach(function(el){
+        el.classList.remove('active');
+      });
+      document.body.style.overflow='';
+    }
+  });
+  
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener('click',function(e){
+      var href=this.getAttribute('href');
+      if(href==='#')return;
+      var target=document.querySelector(href);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
+  });
+  
+  // Header Scroll
+  var header=document.querySelector('.header');
+  window.addEventListener('scroll',function(){
+    if(window.pageYOffset>100){
+      header.classList.add('scrolled');
+    }else{
+      header.classList.remove('scrolled');
+    }
+  });
+  
+  // Ref Links (base64)
+  function decodeBase64(str){
+    try{
+      return decodeURIComponent(atob(str).split('').map(function(c){
+        return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+    }catch(e){return null;}
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-ref]');
+    if(!el)return;
+    e.preventDefault();
+    var encoded=el.getAttribute('data-ref');
+    if(!encoded)return;
+    var url=decodeBase64(encoded);
+    if(!url)return;
+    window.location.href=url;
+  });
+})();
+</script>
+
+</body>
+</html>
